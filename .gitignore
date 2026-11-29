@@ -1,0 +1,24 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+instance/
+.env
+.DS_Store
+
+# Virtual environments
+disease_env/
+
+# Large training dataset
+dataset_full/
+
+# Uploaded images
+static/uploads/
+
+# Model files
+*.h5
+
+# Backup models
+models/backup_10_class/
+# Archived plant disease dataset
+archive/

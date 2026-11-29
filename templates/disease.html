@@ -1,0 +1,122 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container py-4">
+
+    <div class="text-center mb-4">
+        <h1>🌿 Plant Disease Detection</h1>
+        <p class="text-muted">
+            Upload a leaf photograph to identify its possible disease using AI.
+        </p>
+    </div>
+
+    <div class="card shadow-sm p-4 mx-auto" style="max-width: 750px;">
+
+        <form method="POST"
+              action="{{ url_for('disease_detection') }}"
+              enctype="multipart/form-data">
+
+            <div class="mb-4">
+                <label for="leaf_image" class="form-label fw-bold">
+                    Select Plant Leaf Image
+                </label>
+
+                <input
+                    type="file"
+                    class="form-control"
+                    id="leaf_image"
+                    name="leaf_image"
+                    accept=".jpg,.jpeg,.png"
+                    required
+                >
+
+                <small class="text-muted">
+                    Supported formats: JPG, JPEG and PNG. Maximum size: 5 MB.
+                </small>
+            </div>
+
+            <div class="text-center mb-3">
+                <img
+                    id="imagePreview"
+                    src=""
+                    alt="Leaf image preview"
+                    style="display:none; max-width:100%; max-height:300px; border-radius:12px;"
+                >
+            </div>
+
+            <div class="text-center">
+                <button type="submit" class="btn btn-success btn-lg">
+                    🔍 Detect Disease
+                </button>
+            </div>
+
+        </form>
+
+        {% if result %}
+
+        <hr class="my-4">
+
+        <div class="text-center">
+            <h3 class="text-success">Prediction Result</h3>
+
+            {% if image_url %}
+            <img
+                src="{{ image_url }}"
+                alt="Uploaded plant leaf"
+                style="max-width:100%; max-height:250px; border-radius:12px;"
+                class="mb-3"
+            >
+            {% endif %}
+
+            <h4 class="mt-3">{{ result.disease.replace('___', ' - ').replace('_', ' ') }}</h4>
+
+            <p class="mt-2">
+                Model confidence:
+                <strong>{{ result.confidence }}%</strong>
+            </p>
+
+            {% if result.confidence < 60 %}
+            <div class="alert alert-warning">
+                The model is uncertain about this prediction.
+                Please upload a clear leaf photograph and consult an
+                agricultural expert before taking action.
+            </div>
+            {% else %}
+            <div class="alert alert-success">
+                Prediction generated successfully.
+                This is an AI-based screening result, not a confirmed diagnosis.
+            </div>
+            {% endif %}
+        </div>
+
+        {% endif %}
+
+    </div>
+
+    <div class="text-center mt-4">
+        <p class="text-muted">
+            KrishiRakshak-AI | Intelligent Agricultural Support System
+        </p>
+    </div>
+
+</div>
+
+<script>
+    const imageInput = document.getElementById("leaf_image");
+    const imagePreview = document.getElementById("imagePreview");
+
+    imageInput.addEventListener("change", function () {
+        const file = this.files[0];
+
+        if (file) {
+            imagePreview.src = URL.createObjectURL(file);
+            imagePreview.style.display = "block";
+        } else {
+            imagePreview.style.display = "none";
+        }
+    });
+</script>
+
+{% endblock %}
